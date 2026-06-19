@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="aboutTitle">About</title>
+    <script src="assets/vendor-links.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Small adjustments specific to about page */
+        .about-hero {
+            padding: 60px 0;
+            background: var(--section-bg);
+        }
+        .about-card {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+            .about-image {
+                flex: 1;
+                min-width: 300px;
+                width: 100%;
+                height: 420px;
+                border-radius: 8px;
+                overflow: hidden;
+                display: block;
+            }
+            .about-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        .about-info { flex: 1.5; min-width: 300px; }
+        .about-meta { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 20px 0; }
+        .meta-item { background: var(--section-bg); padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+
+            @media (max-width: 768px) {
+                .about-card { flex-direction: column; gap: 20px; padding: 20px; }
+                .about-image { height: 300px; min-width: 100%; }
+                .about-info { padding: 0; }
+            }
+    </style>
+</head>
+<body>
+
+    <div data-include="shared/header.html"></div>
+
+    <section class="about-hero">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle" data-i18n="aboutSub">Meet The Founder</span>
+                <h2 data-i18n="aboutTitle">Sangita & Team</h2>
+            </div>
+
+            <div class="about-card">
+                <div class="about-image" role="img" aria-label="Founder image">
+                    <img src="assets/media/images/IMG_0708.jpg" alt="Founder Sangita">
+                </div>
+                <div class="about-info">
+                    <div class="about-meta">
+                        <div class="meta-item" data-i18n="aboutFounder">Founder: Sangita</div>
+                        <div class="meta-item" data-i18n="aboutLocation">Pune-based</div>
+                        <div class="meta-item" data-i18n="aboutLanguages">Fluent in English, Hindi, Marathi, and Marwadi</div>
+                    </div>
+
+                    <p class="lead" data-i18n="aboutPara1">Sangita believes that great design starts with listening. She focuses on creating spaces that reflect each client's lifestyle and personality, blending functionality with timeless aesthetics. Her approach prioritizes thoughtful material selection and coordinated color palettes to create calming, cohesive interiors.</p>
+
+                    <p data-i18n="aboutPara2">With specific expertise in space planning and layout optimization, Sangita delivers practical solutions that make daily living more intuitive and efficient. Each project begins with precise measurements and mood-driven concept boards, ensuring the final design is both beautiful and highly functional.</p>
+
+                    <p data-i18n="aboutPara3">Sangita is committed to clear communication and timely execution. She maintains close collaboration with clients throughout the process, providing realistic timelines and proactive updates to ensure projects are completed on schedule and to the highest standards.</p>
+
+                    <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                        <div class="meta-item" data-i18n="aboutExperience">2+ years of overall interior design experience</div>
+                        <div class="meta-item" data-i18n="aboutPortfolio">Successfully delivered 15+ projects</div>
+                        <div class="meta-item" data-i18n="aboutClientRelations">1+ year of direct client handling and consultation experience</div>
+                    </div>
+
+                    <div style="margin-top:24px;">
+                        <a href="projects.html" class="btn" data-i18n="btnExplore">Explore Our Work</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div data-include="shared/footer.html"></div>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>

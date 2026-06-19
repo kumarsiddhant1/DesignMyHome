@@ -1,0 +1,45 @@
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span><i class="fas fa-phone-alt"></i> +91 98765 43210</span>
+            <span><i class="fas fa-envelope"></i> <a href="mailto:sangita@designyourhome.in">sangita@designyourhome.in</a></span>
+        </div>
+        <div class="top-bar-right">
+            <span>Follow Us: 
+                <a href="#"><i class="fab fa-instagram" style="margin-left: 5px;"></i></a>
+                <a href="#"><i class="fab fa-pinterest" style="margin-left: 5px;"></i></a>
+                <a href="#"><i class="fab fa-facebook-f" style="margin-left: 5px;"></i></a>
+            </span>
+            <select id="langSwitch" onchange="changeLanguage()">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="mr">मराठी (Marathi)</option>
+            </select>
+            <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-couch logo-icon"></i>
+                <div class="logo-text">
+                    <h1 data-i18n="brandName">Design your Home</h1>
+                    <span data-i18n="brandSub">Interior Studio</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                <li><a href="about.html" data-i18n="navAbout">About Us</a></li>
+                <li><a href="index.html#services" data-i18n="navServices">Services</a></li>
+                <li><a href="projects.html" data-i18n="navProjects">Projects</a></li>
+                <li><a href="index.html#contact" data-i18n="navContact">Contact Us</a></li>
+            </ul>
+            <a href="mailto:sangita@designyourhome.in" class="btn" data-i18n="btnConsult">Book a Consultation</a>
+        </nav>
+    </div>
+</header>
