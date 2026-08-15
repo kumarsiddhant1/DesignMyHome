@@ -129,12 +129,19 @@ nav {
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
 }
 
 .logo-icon {
     font-size: 28px;
     color: var(--accent-color);
+}
+
+.brand-logo {
+    height: 54px;
+    width: auto;
+    display: block;
+    object-fit: contain;
 }
 
 .logo-text h1 {
@@ -143,6 +150,16 @@ nav {
     letter-spacing: 1px;
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
+}
+
+.logo-text h1 {
+    line-height: 0.5;
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .brand-logo { height: 42px; }
+    .logo-text h1 { font-size: 18px; }
 }
 
 .logo-text span {
@@ -159,6 +176,34 @@ nav {
 }
 
 .nav-links a {
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo-text span {
+    margin-top: -10px;
+    display: inline-block;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .brand-logo { height: 42px; }
+    .logo-text span { margin-top: -6px; font-size: 10px; }
+}
+
+/* Footer logo adjustments */
+footer .logo {
+    display: flex;
+    align-items: center;
+}
+
+footer .footer-logo {
+    height: 40px;
+    margin-right: 10px;
+}
     font-size: 14px;
     font-weight: 500;
     text-transform: uppercase;

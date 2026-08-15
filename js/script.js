@@ -89,7 +89,7 @@ const testimonials = [
         img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80"
     },
     {
-        text: '"Exceptional corporate office setup. It boosted our team morale. Kudos to Design your Home!"',
+        text: '"Exceptional corporate office setup. It boosted our team morale. Kudos to Room & Bloom Interiors!"',
         name: "Neha Patil",
         loc: "Pune",
         img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&q=80"
