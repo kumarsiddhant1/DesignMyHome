@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - Room & Bloom Interiors</title>
     <script src="assets/vendor-links.js" defer></script>
+    <script>document.documentElement.classList.add('dark-mode');</script>
     <link rel="stylesheet" href="css/styles.css">
     <style>
         /* Page-specific project grid (uses existing CSS variables / dark-mode) */
@@ -13,9 +14,31 @@
         .project-tile { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; transition: var(--transition); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .project-tile:hover { transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--accent-color); }
         .project-thumb { height: 220px; background-size: cover; background-position: center; }
+        .project-thumb, .design-item img { cursor: pointer; }
         .project-body { padding: 18px; }
         .project-body h3 { font-size: 18px; margin: 0 0 6px 0; }
         .project-body p { font-size: 13px; color: var(--text-color); margin: 0 0 12px 0; }
+        .project-section { padding: 40px 0 20px; }
+        .project-section + .project-section { padding-top: 70px; }
+        .project-section-header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; }
+        .project-section-header h2 { margin: 0; font-size: 32px; }
+        .category-label { color: var(--accent-color); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        .project-body h3 { text-transform: capitalize; }
+        .category-picker { padding: 20px 0 45px; }
+        .category-picker h2 { text-align: center; margin-bottom: 28px; font-size: 30px; }
+        .category-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .category-card { min-height: 150px; border: 1px solid var(--border-color); border-radius: 8px; padding: 22px; color: #fff; text-align: left; display: flex; flex-direction: column; justify-content: end; cursor: pointer; background-color: #333; background-size: cover; background-position: center; position: relative; overflow: hidden; transition: var(--transition); }
+        .category-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.8)); }
+        .category-card > * { position: relative; z-index: 1; }
+        .category-card:hover, .category-card.active { transform: translateY(-4px); border-color: var(--accent-color); box-shadow: 0 12px 24px rgba(0,0,0,0.18); }
+        .category-card h3 { color: #fff; font-size: 19px; margin-bottom: 4px; }
+        .category-card span { color: #eee; font-size: 12px; }
+        .category-card:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+        .category-gallery { display: none; }
+        .category-gallery.active { display: block; }
+        .category-gallery .project-section-header { margin-top: 10px; }
+        @media (max-width: 992px) { .category-cards { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 600px) { .category-cards { grid-template-columns: repeat(2, 1fr); gap: 12px; } .category-card { min-height: 125px; padding: 16px; } }
         @media (max-width: 992px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } .projects-hero .section-header { text-align: center; } }
 
@@ -53,61 +76,51 @@
 
         <section class="projects-list" style="padding: 40px 0 80px 0;">
             <div class="container">
-                <div class="projects-grid">
-                    <article class="project-tile">
-                        <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80');"></div>
-                        <div class="project-body">
-                            <h3>Modern Living Room</h3>
-                            <p>Kothrud, Pune</p>
-                            <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
+                <section class="category-picker" aria-labelledby="category-heading">
+                    <h2 id="category-heading">Explore by Category</h2>
+                    <div class="category-cards" role="list">
+                        <button class="category-card" type="button" data-category="Bedroom" style="background-image: url('assets/media/Residential/Bedroom/e5dcf2dc-51db-4f1b-b821-2072191fc9bc.JPG');"><h3>Bedroom</h3><span>Residential</span></button>
+                        <button class="category-card" type="button" data-category="Balcony" style="background-image: url('assets/media/Residential/Balcony/f665f9fa-a405-44e6-8e30-7905e3b9ab2f.JPG');"><h3>Balcony</h3><span>Residential</span></button>
+                        <button class="category-card" type="button" data-category="False Ceiling" style="background-image: url('assets/media/Residential/False%20Ceiling/be008a9b-903a-40c6-b81f-6a08d2f0d8dd.JPG');"><h3>False Ceiling</h3><span>Residential</span></button>
+                        <button class="category-card" type="button" data-category="Kitchen" style="background-image: url('assets/media/Residential/Kitchen/930a4ba1-235d-4af5-aa0a-deaaac5335ba.JPG');"><h3>Kitchen</h3><span>Residential</span></button>
+                        <button class="category-card" type="button" data-category="Living Room" style="background-image: url('assets/media/Residential/Living%20Room/2d351a1b-b8df-450f-aef4-ff6dd268fcad%202%20copy.JPG');"><h3>Living Room</h3><span>Residential</span></button>
+                        <button class="category-card" type="button" data-category="Mandir" style="background-image: url('assets/media/Residential/Mandir/fc0a0777-79e2-4373-baf8-7809b4ea5e25.JPG');"><h3>Mandir</h3><span>Residential</span></button>
+                        <button class="category-card" type="button" data-category="Commercial" style="background-image: url('assets/media/Commercial/2f311665-65b8-41dc-83c8-116cbba2277f.JPG');"><h3>Commercial</h3><span>Workspaces</span></button>
+                    </div>
+                </section>
 
-                    <article class="project-tile">
-                        <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80');"></div>
-                        <div class="project-body">
-                            <h3>Luxury Bedroom</h3>
-                            <p>Baner, Pune</p>
-                            <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
+                <section class="project-section category-gallery" data-gallery="Residential" aria-labelledby="residential-heading">
+                    <div class="project-section-header">
+                        <div>
+                            <span class="subtitle">Residential</span>
+                            <h2 id="residential-heading">Residential Designs</h2>
                         </div>
-                    </article>
+                        <span class="category-label">Homes &amp; personal spaces</span>
+                    </div>
 
-                    <article class="project-tile">
-                        <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80');"></div>
-                        <div class="project-body">
-                            <h3>Contemporary Kitchen</h3>
-                            <p>Kalyani Nagar, Pune</p>
-                            <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
+                    <div class="projects-grid" id="residential-grid"></div>
+                </section>
 
-                    <article class="project-tile">
-                        <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80');"></div>
-                        <div class="project-body">
-                            <h3>Corporate Office</h3>
-                            <p>Hinjewadi, Pune</p>
-                            <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
+                <section class="project-section category-gallery" data-gallery="Commercial" aria-labelledby="commercial-heading">
+                    <div class="project-section-header">
+                        <div>
+                            <span class="subtitle">Commercial</span>
+                            <h2 id="commercial-heading">Commercial Designs</h2>
                         </div>
-                    </article>
+                        <span class="category-label">Workspaces &amp; business interiors</span>
+                    </div>
 
-                    <article class="project-tile">
-                        <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1505691723518-36a0f3b4b60f?w=1200&q=80');"></div>
-                        <div class="project-body">
-                            <h3>Minimal Studio</h3>
-                            <p>Wakad, Pune</p>
-                            <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="project-tile">
-                        <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1493666438817-866a91353ca9?w=1200&q=80');"></div>
-                        <div class="project-body">
-                            <h3>Cozy Apartment</h3>
-                            <p>Pune</p>
-                            <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                </div>
+                    <div class="projects-grid">
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/2f311665-65b8-41dc-83c8-116cbba2277f.JPG');"></div><div class="project-body"><h3>Commercial Interior 01</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/219a2c38-5405-4500-a1e0-120d7d5f66a7.JPG');"></div><div class="project-body"><h3>Commercial Interior 02</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/e1834d6d-cb4b-4423-a78d-8a35328f0f53.JPG');"></div><div class="project-body"><h3>Commercial Interior 03</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/c4d56e10-7235-4b78-9548-f331be011b2f.JPG');"></div><div class="project-body"><h3>Commercial Interior 04</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/0693b767-d04e-4842-b06a-b1da081ebbe7.JPG');"></div><div class="project-body"><h3>Commercial Interior 05</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/3eb3aed4-b689-4999-96c3-73755d4adaa8.JPG');"></div><div class="project-body"><h3>Commercial Interior 06</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/a6bffdb5-00e9-418b-bceb-54eabb77ced6.JPG');"></div><div class="project-body"><h3>Commercial Interior 07</h3><p>Commercial design</p></div></article>
+                        <article class="project-tile" data-category="Commercial"><div class="project-thumb" style="background-image: url('assets/media/Commercial/dad737c2-3863-47e7-aad9-ac73e5d9e5c4.JPG');"></div><div class="project-body"><h3>Commercial Interior 08</h3><p>Commercial design</p></div></article>
+                    </div>
+                </section>
             </div>
         </section>
 
@@ -173,6 +186,127 @@
 
 <script src="js/script.js" defer></script>
     <script>
+    (function renderResidentialGallery(){
+        const images = [
+            'assets/media/Residential/Balcony/50a8d36a-8d7f-4b83-a9fd-70d2e135d3b6.JPG',
+            'assets/media/Residential/Balcony/f665f9fa-a405-44e6-8e30-7905e3b9ab2f.JPG',
+            'assets/media/Residential/Bedroom/0e8c8a27-978a-4ed4-85fa-e2e0760232a0.JPG',
+            'assets/media/Residential/Bedroom/1435ea1a-5882-4be4-be6b-442c0ab96469.JPG',
+            'assets/media/Residential/Bedroom/182778e4-ee65-4e92-8352-d527796dd82a.JPG',
+            'assets/media/Residential/Bedroom/19798fb6-37f4-4bbd-a720-46166b16a3f9.JPG',
+            'assets/media/Residential/Bedroom/1a06f108-4383-43d8-ad59-d6f355a6192f.JPG',
+            'assets/media/Residential/Bedroom/1f4d8717-5516-4118-9b04-03bb7ff26323.JPG',
+            'assets/media/Residential/Bedroom/21a4fcba-1747-4dad-8154-a071dc7c5422.JPG',
+            'assets/media/Residential/Bedroom/25778f9c-4a09-41dd-ab69-5427c8bf424d.JPG',
+            'assets/media/Residential/Bedroom/264322de-bff3-4fa0-94c3-b9dc6b795c38.JPG',
+            'assets/media/Residential/Bedroom/28c40f2a-9765-40e2-b517-736a90be6e97.JPG',
+            'assets/media/Residential/Bedroom/3b67a44d-865d-465c-b266-04eb94833e7e.JPG',
+            'assets/media/Residential/Bedroom/3d8b4933-17ff-4039-876e-0b8db13cda33.JPG',
+            'assets/media/Residential/Bedroom/4e31a264-648e-4fb4-a150-264cfd0a6336.JPG',
+            'assets/media/Residential/Bedroom/50297492-e37f-480f-af84-cd953e59a3c7.JPG',
+            'assets/media/Residential/Bedroom/558679fa-8943-4bae-833f-a02da7a978e7.JPG',
+            'assets/media/Residential/Bedroom/59e8c682-1966-4a1b-868a-be54db83018d.JPG',
+            'assets/media/Residential/Bedroom/6b391b2e-0876-4c05-953d-c8e8248736ed.JPG',
+            'assets/media/Residential/Bedroom/6d84aaec-f09f-4f22-9f68-040a738d0315.JPG',
+            'assets/media/Residential/Bedroom/7260b7bc-e222-4eca-b370-edd5faf4cd1d.JPG',
+            'assets/media/Residential/Bedroom/8fecf97f-609b-4efc-bd3f-bbf3fd6af509.JPG',
+            'assets/media/Residential/Bedroom/914aa9f1-170a-45a8-88ac-d47793744bd9.JPG',
+            'assets/media/Residential/Bedroom/95175ad8-2c5a-4862-98b2-f5889f5405df.JPG',
+            'assets/media/Residential/Bedroom/9c34ba02-3d16-41cf-b121-b3249677cf63.JPG',
+            'assets/media/Residential/Bedroom/a241b56d-7bdd-40c7-87bd-0df15af1b7bf.JPG',
+            'assets/media/Residential/Bedroom/a41b4229-b742-45b8-a2a3-ab9c70385482.JPG',
+            'assets/media/Residential/Bedroom/aa55d934-193d-4918-ad3c-b0483eb4dc31.JPG',
+            'assets/media/Residential/Bedroom/c0f5d6cd-64bc-4eb6-bb80-82917f5f2acb.JPG',
+            'assets/media/Residential/Bedroom/c3ae279e-b4bc-4ccc-b36b-8a9d398d31de.JPG',
+            'assets/media/Residential/Bedroom/cb51398d-07c0-4a1d-aa75-408e12287aef.JPG',
+            'assets/media/Residential/Bedroom/ce972ab3-b3c1-4647-bc89-b37e01c67566.JPG',
+            'assets/media/Residential/Bedroom/d2a1d69f-6a1c-4f80-b1bf-5484d93e342f.JPG',
+            'assets/media/Residential/Bedroom/d7976342-90bc-478d-ba69-ee94e76da2c3.JPG',
+            'assets/media/Residential/Bedroom/dc895155-d9f0-44ee-aecc-ad87fa4b6e40.JPG',
+            'assets/media/Residential/Bedroom/e5dcf2dc-51db-4f1b-b821-2072191fc9bc.JPG',
+            'assets/media/Residential/Bedroom/e67a4d84-9655-4124-83b9-95bcbc33ba6c.JPG',
+            'assets/media/Residential/Bedroom/ebe4a1b7-cb30-40e2-ac54-d8f4e3aecdb8.JPG',
+            'assets/media/Residential/Bedroom/f98e9387-da48-4c4e-8f7c-f9bb13ccb56e.JPG',
+            'assets/media/Residential/Bedroom/feb01666-56df-4d0d-a5c9-987dd5bb1341.JPG',
+            'assets/media/Residential/Bedroom/ff3363e8-6eda-4a01-aedf-b09eb3b56449.JPG',
+            'assets/media/Residential/False Ceiling/2a3a6c19-c209-439b-80e8-b9ee510e1376.JPG',
+            'assets/media/Residential/False Ceiling/6d04505a-2d9d-414a-b282-293b179ef3fc.JPG',
+            'assets/media/Residential/False Ceiling/7ca16792-4894-468b-97d5-8c1ed8d1ded3.JPG',
+            'assets/media/Residential/False Ceiling/be008a9b-903a-40c6-b81f-6a08d2f0d8dd.JPG',
+            'assets/media/Residential/Kitchen/144b6168-145a-4ccf-a9c1-560653b076f8.JPG',
+            'assets/media/Residential/Kitchen/2d351a1b-b8df-450f-aef4-ff6dd268fcad 2.JPG',
+            'assets/media/Residential/Kitchen/531648af-7939-4438-afe7-6c01a68b731c.JPG',
+            'assets/media/Residential/Kitchen/930a4ba1-235d-4af5-aa0a-deaaac5335ba 2.JPG',
+            'assets/media/Residential/Kitchen/930a4ba1-235d-4af5-aa0a-deaaac5335ba.JPG',
+            'assets/media/Residential/Kitchen/c91a5b5b-ce8d-413a-a7a2-13ff592a7aa8.JPG',
+            'assets/media/Residential/Kitchen/d049a5a5-f574-43fe-8b5d-ac15817558e8.JPG',
+            'assets/media/Residential/Kitchen/dac4a9af-c7c8-4524-8c39-929eea077738 copy.JPG',
+            'assets/media/Residential/Kitchen/f70ce93d-d3cb-40e8-b129-56deb976d1ed copy.JPG',
+            'assets/media/Residential/Living Room/0553ddea-f7a3-4d5d-b85a-740d624b7eb4.JPG',
+            'assets/media/Residential/Living Room/06a5c24e-d4e3-4d8e-a684-f2447c359516.JPG',
+            'assets/media/Residential/Living Room/2d351a1b-b8df-450f-aef4-ff6dd268fcad 2 copy.JPG',
+            'assets/media/Residential/Living Room/47470c6b-2c65-4471-8a00-9ac78c2f7c05.JPG',
+            'assets/media/Residential/Living Room/47c7f55a-682f-426c-ba21-9811ba6dfcfc.JPG',
+            'assets/media/Residential/Living Room/64e43a68-74a3-45c0-833a-b3e6066b683d.JPG',
+            'assets/media/Residential/Living Room/78bc232d-435d-4eeb-9665-5fb7aa392328.JPG',
+            'assets/media/Residential/Living Room/87a66a1f-6be7-49cb-a7c8-182f3e5cb459.JPG',
+            'assets/media/Residential/Living Room/94046372-e71f-4ec1-874c-c9ea18a41dce.JPG',
+            'assets/media/Residential/Living Room/bce45071-2b82-47f9-83bc-0f7bf7baec37.JPG',
+            'assets/media/Residential/Living Room/cf3b6257-97a6-4dde-8549-edb60fedc997.JPG',
+            'assets/media/Residential/Living Room/dac4a9af-c7c8-4524-8c39-929eea077738.JPG',
+            'assets/media/Residential/Living Room/f47ab18d-a6c9-4195-b7b4-4d7515a742f1.JPG',
+            'assets/media/Residential/Living Room/f6f50e59-c27f-4e1c-b15a-366a3b50ae86.JPG',
+            'assets/media/Residential/Living Room/f70ce93d-d3cb-40e8-b129-56deb976d1ed.JPG',
+            'assets/media/Residential/Living Room/fac9787f-6871-4e08-a192-cb3b2b8e6d7a.JPG',
+            'assets/media/Residential/Mandir/0916b554-0532-48e8-a44b-9fe12bb2dd9e.JPG',
+            'assets/media/Residential/Mandir/fc0a0777-79e2-4373-baf8-7809b4ea5e25.JPG'
+        ];
+
+        function categoryName(path) {
+            return path.split('/')[3];
+        }
+
+        function createCard(path, index) {
+            const category = categoryName(path);
+            const article = document.createElement('article');
+            article.className = 'project-tile';
+            article.dataset.category = category;
+            article.dataset.image = path;
+            article.innerHTML = `<div class="project-thumb" style="background-image: url('${encodeURI(path)}');"></div><div class="project-body"><h3>${category}</h3><p>Residential / ${category} ${index + 1}</p></div>`;
+            return article;
+        }
+
+        function render() {
+            const grid = document.getElementById('residential-grid');
+            if (!grid) return;
+            images.forEach((path, index) => grid.appendChild(createCard(path, index)));
+
+            function selectCategory(selectedCategory, shouldScroll = true) {
+                const selectedCard = document.querySelector(`.category-card[data-category="${CSS.escape(selectedCategory)}"]`);
+                if (!selectedCard) return;
+                document.querySelectorAll('.category-card').forEach(item => item.classList.toggle('active', item === selectedCard));
+                document.querySelectorAll('.category-gallery').forEach(gallery => {
+                    gallery.classList.toggle('active', gallery.dataset.gallery === (selectedCategory === 'Commercial' ? 'Commercial' : 'Residential'));
+                });
+                document.querySelectorAll('#residential-grid .project-tile').forEach(tile => {
+                    tile.style.display = tile.dataset.category === selectedCategory ? '' : 'none';
+                });
+                if (shouldScroll) document.querySelector('.category-gallery.active').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => selectCategory(card.dataset.category));
+            });
+
+            const requestedCategory = new URLSearchParams(window.location.search).get('category');
+            if (requestedCategory) selectCategory(requestedCategory);
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+        else render();
+    })();
+    </script>
+    <script>
     (function(){
         const HOVER_DELAY = 3500; // ms
         const timers = new WeakMap();
@@ -211,6 +345,21 @@
 
         document.addEventListener('DOMContentLoaded', function(){
             const items = document.querySelectorAll('.design-item');
+
+            document.addEventListener('click', function(e){
+                const image = e.target.closest('.design-item img');
+                if (image) {
+                    openOverlay(image.src, image.alt);
+                    return;
+                }
+
+                const thumbnail = e.target.closest('.project-thumb');
+                if (!thumbnail) return;
+                const tile = thumbnail.closest('.project-tile');
+                if (!tile) return;
+                const source = tile.dataset.image || thumbnail.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+                if (source) openOverlay(source, tile.querySelector('h3')?.innerText || 'Project image');
+            });
 
             items.forEach(item => {
                 const img = item.querySelector('img');

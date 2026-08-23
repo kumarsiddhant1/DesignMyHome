@@ -1,15 +1,14 @@
 <div class="top-bar">
     <div class="container">
         <div class="top-bar-left">
-            <span><i class="fas fa-phone-alt"></i> +91 98765 43210</span>
-            <span><i class="fas fa-envelope"></i> <a href="mailto:sangita@designyourhome.in">sangita@designyourhome.in</a></span>
+            <span><a data-contact="phone-link"><i class="fas fa-phone-alt"></i> <span data-contact="phone-display"></span></a></span>
+            <span><i class="fas fa-envelope"></i> <a data-contact="email-link"><span data-contact="email"></span></a></span>
         </div>
         <div class="top-bar-right">
             <span>Follow Us: 
-                <a href="#"><i class="fab fa-instagram" style="margin-left: 5px;"></i></a>
-                <a href="#"><i class="fab fa-pinterest" style="margin-left: 5px;"></i></a>
-                <a href="#"><i class="fab fa-facebook-f" style="margin-left: 5px;"></i></a>
+                <a data-contact="instagram-link" aria-label="Room & Bloom Interiors on Instagram"><i class="fab fa-instagram" style="margin-left: 5px;"></i></a>
             </span>
+            <span id="timeGreeting" class="time-greeting" style="margin-left:12px; font-weight:600;"></span>
             <select id="langSwitch" onchange="changeLanguage()">
                 <option value="en">English</option>
                 <option value="hi">हिंदी (Hindi)</option>
@@ -32,14 +31,17 @@
                     <span data-i18n="brandSub">Interiors</span>
                 </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html" data-i18n="navHome">Home</a></li>
-                <li><a href="about.html" data-i18n="navAbout">About Us</a></li>
-                <li><a href="index.html#services" data-i18n="navServices">Services</a></li>
-                <li><a href="projects.html" data-i18n="navProjects">Projects</a></li>
-                <li><a href="index.html#contact" data-i18n="navContact">Contact Us</a></li>
+            <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i><span data-i18n="navHome">Home</span></a></li>
+                <li><a href="about.html"><i class="fas fa-user" aria-hidden="true"></i><span data-i18n="navAbout">About Us</span></a></li>
+                <li><a href="index.html#services"><i class="fas fa-layer-group" aria-hidden="true"></i><span data-i18n="navServices">Services</span></a></li>
+                <li><a href="projects.html"><i class="fas fa-images" aria-hidden="true"></i><span data-i18n="navProjects">Projects</span></a></li>
+                <li><a href="index.html#contact"><i class="fas fa-envelope" aria-hidden="true"></i><span data-i18n="navContact">Contact Us</span></a></li>
             </ul>
-            <a href="mailto:sangita@designyourhome.in" class="btn" data-i18n="btnConsult">Book a Consultation</a>
+            <a data-contact="whatsapp-link" class="btn" data-i18n="btnConsult" target="_blank" rel="noopener noreferrer">Book a Consultation</a>
         </nav>
     </div>
 </header>

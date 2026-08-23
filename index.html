@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Room & Bloom Interiors</title>
     <script src="assets/vendor-links.js" defer></script>
+    <script>document.documentElement.classList.add('dark-mode');</script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -30,14 +31,14 @@
                     <div class="stat-item">
                         <i class="far fa-star"></i>
                         <div class="stat-text">
-                            <h4>98%</h4>
+                            <h4>99%</h4>
                             <p data-i18n="statClient">Client Satisfaction</p>
                         </div>
                     </div>
                     <div class="stat-item">
                         <i class="fas fa-medal"></i>
                         <div class="stat-text">
-                            <h4>2+</h4>
+                            <h4>3+</h4>
                             <p data-i18n="statExp">Years of Experience</p>
                         </div>
                     </div>
@@ -97,35 +98,35 @@
 
             <div class="projects-carousel" id="projectCarousel">
                 <div class="project-card">
-                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80');"></div>
+                    <div class="project-img" style="background-image: url('assets/media/Residential/Living%20Room/2d351a1b-b8df-450f-aef4-ff6dd268fcad%202%20copy.JPG');"></div>
                     <div class="project-info">
                         <h4 data-i18n="proj1Title">Modern Living Room</h4>
                         <p>Kothrud, Pune</p>
-                        <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
+                        <a href="projects.html?category=Living%20Room" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80');"></div>
+                    <div class="project-img" style="background-image: url('assets/media/Residential/Bedroom/d2a1d69f-6a1c-4f80-b1bf-5484d93e342f.JPG');"></div>
                     <div class="project-info">
                         <h4 data-i18n="proj2Title">Luxury Bedroom</h4>
                         <p>Baner, Pune</p>
-                        <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
+                        <a href="projects.html?category=Bedroom" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80');"></div>
+                    <div class="project-img" style="background-image: url('assets/media/Residential/Kitchen/930a4ba1-235d-4af5-aa0a-deaaac5335ba.JPG');"></div>
                     <div class="project-info">
                         <h4 data-i18n="proj3Title">Contemporary Kitchen</h4>
                         <p>Kalyani Nagar, Pune</p>
-                        <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
+                        <a href="projects.html?category=Kitchen" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80');"></div>
+                    <div class="project-img" style="background-image: url('assets/media/Commercial/2f311665-65b8-41dc-83c8-116cbba2277f.JPG');"></div>
                     <div class="project-info">
                         <h4 data-i18n="proj4Title">Corporate Office</h4>
                         <p>Hinjewadi, Pune</p>
-                        <a href="#" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
+                        <a href="projects.html?category=Commercial" class="view-link"><span data-i18n="btnView">View Project</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -138,7 +139,7 @@
                 <span class="subtitle" data-i18n="procSub">Our Process</span>
                 <h2 data-i18n="procTitle">How We Work</h2>
                 <p style="margin-bottom: 20px; font-size: 14px;" data-i18n="procDesc">A seamless and transparent process to bring your dream space to life.</p>
-                <a href="mailto:sangita@designyourhome.in" class="btn" data-i18n="btnStart">Let's Get Started</a>
+                <a data-contact="whatsapp-link" class="btn" target="_blank" rel="noopener noreferrer"><span data-i18n="btnStart">Ask us</span> <i class="fab fa-whatsapp whatsapp-cta-icon" aria-hidden="true"></i></a>
             </div>
             <div class="process-steps">
                 <div class="step">
@@ -174,8 +175,16 @@
         <div class="container">
             <div class="testimonial-content">
                 <i class="fas fa-quote-left quote-icon"></i>
-                <div id="testimonialText" class="testimonial-text">
-                    "Sangita and her team understood our vision perfectly and turned our Kothrud house into a beautiful home. Highly recommended!"
+                <div class="testimonial-nav">
+                    <button type="button" class="testimonial-arrow" onclick="showPreviousTestimonial()" aria-label="Previous review">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <div id="testimonialText" class="testimonial-text">
+                        "Sangita and her team understood our vision perfectly and turned our Kothrud house into a beautiful home. Highly recommended!"
+                    </div>
+                    <button type="button" class="testimonial-arrow" onclick="showNextTestimonial()" aria-label="Next review">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
                 </div>
                 <div class="client-info">
                     <img id="testimonialImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80" alt="Client" class="client-img">
@@ -188,6 +197,9 @@
                     <div class="dot active" onclick="setTestimonial(0)"></div>
                     <div class="dot" onclick="setTestimonial(1)"></div>
                     <div class="dot" onclick="setTestimonial(2)"></div>
+                    <div class="dot" onclick="setTestimonial(3)"></div>
+                    <div class="dot" onclick="setTestimonial(4)"></div>
+                    <div class="dot" onclick="setTestimonial(5)"></div>
                 </div>
             </div>
         </div>
@@ -202,7 +214,7 @@
                     <h2 data-i18n="aboutTitle">Sangita & Team</h2>
                     <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Kothrud, Pune</div>
                     <p data-i18n="aboutDesc1">With over a decade of experience transforming raw spaces into vibrant, functional homes, Sangita leads a passionate team of designers and architects. Our philosophy is rooted in understanding our clients' personalities and reflecting that essence into their living spaces.</p>
-                    <p data-i18n="aboutDesc2">Based out of Kothrud, Pune, Room & Bloom Interiors has successfully delivered hundreds of projects ranging from cozy apartments to luxurious villas and corporate setups.</p>
+                    <p data-i18n="aboutDesc2">Based out of Kothrud, Pune, Room & Bloom Interiors has successfully delivered numerous of projects ranging from cozy apartments to luxurious villas and corporate setups.</p>
                     
                     <div class="ratings">
                         <div class="rating-item">

@@ -10,10 +10,8 @@
                 </div>
                 <p data-i18n="footerDesc">We are a passionate team of interior designers creating stylish, functional and timeless spaces.</p>
                 <div class="social-icons">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-pinterest"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a data-contact="instagram-link" aria-label="Room & Bloom Interiors on Instagram"><i class="fab fa-instagram"></i></a>
+                    <a data-contact="whatsapp-link" aria-label="Get a quotation on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
             
@@ -40,16 +38,16 @@
             <div class="footer-col">
                 <h4 data-i18n="navContact">Contact Info</h4>
                 <ul>
-                    <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
-                    <li><i class="fas fa-envelope"></i> <a href="mailto:sangita@designyourhome.in">sangita@designyourhome.in</a></li>
-                    <li><i class="fas fa-map-marker-alt"></i> Kothrud, Pune - 411038, Maharashtra, India</li>
+                    <li><a data-contact="phone-link"><i class="fas fa-phone-alt"></i> <span data-contact="phone-display"></span></a></li>
+                    <li><i class="fas fa-envelope"></i> <a data-contact="email-link"><span data-contact="email"></span></a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span data-contact="location"></span></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4 data-i18n="footNews">Newsletter</h4>
                 <p data-i18n="footNewsDesc">Subscribe to get latest updates and design inspiration.</p>
-                <form class="newsletter-form" onsubmit="event.preventDefault(); window.location.href='mailto:sangita@designyourhome.in';">
+                <form class="newsletter-form" data-contact-email-form>
                     <input type="email" placeholder="Enter your email" required>
                     <button type="submit"><i class="fas fa-paper-plane"></i></button>
                 </form>
